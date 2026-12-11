@@ -38,6 +38,8 @@ Accordingly, documentation in ISE should have the following properties:
 - Separates information in a form that allows humans to make adoption decisions
 - Can handle temporary inconsistency under Eventual Consistency
 
+Making intent concrete in an implementation requires investigation and decisions. Because behavior alone cannot uniquely recover their rationale, ISE records intent and reasoning in shared, maintainable documentation and combines it with machine verification using tests, types, and other mechanisms (see [Recording Intent and Using Machine-Verifiable Representations](../ise/foundations/03_intent_rationale_and_machine_verification.md)).
+
 ## From Phase Deliverables to Synchronization Artifacts
 
 In traditional documentation systems, documents are often divided by phase or purpose, such as requirements documents, design documents, test specifications, and operations manuals.
