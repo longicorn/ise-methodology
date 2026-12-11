@@ -15,6 +15,7 @@ For the background and the proposal of ISE, follow the reading order in [philoso
 The following documents are specific to ISE:
 
 - [Document Drift and Intent Decay: Why Intent Must Be Synchronized](foundations/01_document_drift_and_intent_decay.md) (a supplement to `philosophies/04`)
+- [Recording Intent and Using Machine-Verifiable Representations](foundations/03_intent_rationale_and_machine_verification.md) (retaining intent and rationale, maintaining documentation, and the role of machine verification)
 - [Glossary](glossary.md)
 - [Reverse in ISE](reverse/README.md) (initial drafts)
 

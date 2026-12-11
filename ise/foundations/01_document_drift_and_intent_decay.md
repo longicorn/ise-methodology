@@ -222,6 +222,8 @@ For this reason, the problem cannot be solved merely by deciding "which one to m
 
 With code alone, the Why is lost. With specifications alone, Reality is lost. With ADRs alone, current behavior is lost. With issues alone, the final agreement becomes vague. With tests alone, value judgments are lost.
 
+Behavior alone cannot uniquely recover the rationale for a decision. ISE records intent and rationale in shared, maintainable documentation and combines it with machine verification such as tests (see [Recording Intent and Using Machine-Verifiable Representations](03_intent_rationale_and_machine_verification.md)).
+
 What is needed is to keep connecting multiple artifacts to the same intent.
 
 ## 8. Common Ground Is Not Maintained Automatically
