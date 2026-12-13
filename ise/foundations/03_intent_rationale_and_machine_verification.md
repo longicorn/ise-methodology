@@ -2,30 +2,28 @@
 
 ## Engineering activity and ISE's premises
 
-ISE views engineering as the activity of creating concrete artifacts from incomplete, evolving human intent and continually evaluating whether those artifacts serve their purpose in a changing real world.
+In the engineering activity of designing and building artifacts or systems that realize human intent, ISE focuses on making indeterminate, incomplete and evolving intent concrete through judgment, and on realizing and evaluating the resulting artifacts. This does not reject the familiar account of engineering as drawing on mathematics and natural science. Science, mathematics, experience, and experimentation support concretization and evaluation as appropriate to the situation.
 
-The development flow (corresponding to ISE's Forward process) passes through four stages:
+A related account appears in Martin Dzbor’s [Knowledge-intensive design support](https://kmi.open.ac.uk/publications/pdf/kmi-99-10.pdf) (1999, Section 2.1), which describes problem formalization as transforming an initially uncertain situation into formally soluble problems. Building on this idea, ISE considers the formation of problems, the realization of artifacts, and their evaluation in use.
 
-- A person conceives an engineering intent. This stage is nondeterministic: it is not yet settled even at the specification level and exists only inside the person's mind before externalization.
-- The intent is written down as a document. Because it is usually expressed in natural language, it remains nondeterministic even after some decisions are made.
-- The resulting artifact is deterministic (even when runtime behavior involves concurrency or probability, its design, constraints, and acceptable behavior are specified concretely).
-- The artifact is used in the real world—a nondeterministic environment whose changing conditions cannot be fully predicted.
+Intent and understanding need not be complete at the outset. Investigation and dialogue help form problems and constraints; design choices lead to artifacts; evaluation in their environment can prompt revision of both intent and design. These activities are not necessarily a one-way sequence.
 
-Seen this way, engineering centers on converting between nondeterminism and determinism (both forward concretization and backward recovery). Because engineering is grounded in mathematics and the natural sciences—and at times draws on the humanities and social sciences—one might expect mathematics to provide an established theory for converting between nondeterminism and determinism. What, then, does mathematics actually establish?
+ISE reframes this process more abstractly as conditional transformation between nondeterminism and determinism in a broad sense. This is an ISE perspective for understanding engineering activity, not a general definition of engineering or a claim made by the report itself. Conditions and evaluation criteria are formed, formalization and verification are applied within defined bounds, and results inform reconsideration of intent and conditions. This is not the same as the precise conversion between nondeterminism and determinism in computation. Indeterminacy, incomplete knowledge, and uncertainty about the future are distinct; a concrete specification or artifact can itself permit nondeterministic behavior.
 
 ### What mathematics actually provides
 
-For engineering to rely on a purely mathematical bridge between nondeterminism and determinism, there would need to be a general theory that faithfully converts human intent into a deterministic artifact—and ensures its validity in a nondeterministic world. In reality, mathematical guarantees stop at clear boundaries:
+Mathematical transformations and proofs apply to formally defined problems, but for the entire process starting with unformed intent, the inputs and the meaning of correctness must themselves be established. Each guarantee has conditions of application.
 
-- **Established inside formally closed models**: In automata theory, Rabin and Scott (1959) proved that any nondeterministic finite automaton (NFA) can be converted into an equivalent deterministic finite automaton (DFA) via subset construction. Similarly, formal refinement methods derive concrete implementations from abstract specifications while preserving defined invariants. However, both assume that states, constraints, and correctness criteria are already formally defined.
-- **No general conversion from unformed intent**: Beyond formally closed models, no established mathematical theory guarantees a faithful conversion from human intent to an artifact. When different intents share the same external request (insufficient information), no deterministic function can satisfy both. Conversely, recovering original intent from an artifact is an ill-posed inverse problem, and under the data processing inequality of information theory, downstream transformations alone cannot recover lost information about the original intent.
-- **Limits of mechanical checking**: Even for formally specified programs, computability theory—such as the halting problem and Rice's theorem (1953)—establishes that no universal algorithm can decide arbitrary non-trivial semantic properties.
+- **Within formal models**: The subset construction converts a nondeterministic finite automaton to an equivalent deterministic one. Formal refinement can establish properties of implementations under specified assumptions. These techniques rely on defined models and criteria.
+- **General assurance from unformed intent**: No general guaranteed transformation has been established for the entire process from unformed intent to an artifact fit for its purpose. Defining inputs and fitness is itself a challenge; this is not a proof that such a method is impossible. If different intents yield the same request but require incompatible outcomes, the request alone cannot identify an outcome suitable for both; additional information or judgment is needed.
+- **Limits on recovery**: In a model where different intents map to the same artifact, no inverse function uniquely recovers the original intent from that artifact alone. Other records or stakeholder knowledge may provide evidence that the artifact itself does not contain.
+- **Limits of mechanical checking**: The halting problem and Rice’s theorem establish limits on particular classes of computation and semantic properties. They do not prove that every possible method of handling unformed intent is impossible.
 
-In short, while mathematics establishes transformation and refinement within formally closed models, it does not provide a general conversion from unformed human intent to deterministic artifacts, nor a general guarantee of suitability in an unpredictable world.
+Formal guarantees are powerful within their defined scope, but do not by themselves guarantee the formation of intent or fitness in the real world.
 
 ### How engineering—and ISE—responds
 
-Because mathematics offers no general end-to-end conversion, foundational engineering research and standards treat engineering not as pure translation, but as an iterative process of discovery, judgment, and bounded assurance:
+For problems related to these limits on transformation and assurance, foundational engineering research and standards have developed approaches combining discovery, judgment, and bounded assurance:
 
 - **Design science and problem formation**: Michael Polanyi's concept of *tacit knowledge* highlights that people know more than they can explicitly articulate. Herbert A. Simon (*The Sciences of the Artificial*) argued that under bounded rationality, designers seek *satisficing* rather than optimal solutions. Rittel and Webber (1973) characterized *wicked problems* as problems whose formulation evolves through solving them, and Dorst and Cross (2001) empirically showed that creative design proceeds through the *co-evolution of problem and solution spaces*.
 - **Systems engineering**: The [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) (Chapter 4, System Design Processes) explicitly warns against relying solely on initial requirements; it defines system design as an iterative, recursive process incorporating stakeholder feedback loops and recording design rationale for future evaluation.
@@ -36,15 +34,15 @@ Building on these foundations, ISE separates four distinct activities:
 - **Transformation**: Converting already-defined information into another representation using established rules or tools.
 - **Refinement**: Narrowing down permissible designs and behaviors within defined constraints.
 - **Decision**: Resolving what existing information leaves open—through dialogue, prototypes, trade-offs, and co-evolution of problem and solution.
-- **Verification and validation**: Using mechanical checks (*verification*) to confirm that an artifact satisfies defined conditions, while assessing through assumptions, evidence, and assurance cases (*validation*) whether those conditions and the artifact remain fit for purpose in reality.
+- **Verification and validation**: Verifying that an artifact satisfies defined conditions, using mechanical checks where feasible, and continually assessing whether those conditions and the artifact are fit for purpose in their real environment, using assumptions, evidence, assurance cases, and other means.
 
 Engineering establishes assurance locally by defining a subject, properties, assumptions, and evaluation methods so that what has and has not been checked is clear. Even when individual parts pass verification, combining them can still fail if their assumptions or interactions conflict.
 
 AI can assist with—and take on parts of—investigation, design, implementation, verification, and clarifying intent. Regardless of whether humans or AI perform a task, ISE requires clarity about what is delegated and who is responsible for evaluating, adopting, and revisiting decisions.
 
-Ultimately, engineering **eliminates uncertainty where mechanical checks are possible, and manages remaining uncertainty explicitly through shared rationale, assumptions, and ongoing review**.
+One source of engineering’s value is gathering information, exercising judgment, building bounded assurance, and managing remaining uncertainty even when the conditions and guarantees for a transformation are not given in advance.
 
-Specifications therefore remain necessary, and capturing intent, context, and decision rationale still requires nondeterministic representations such as natural-language documents. At the same time, behaviors and properties that can be specified deterministically benefit from deterministic verification—such as executable BDD examples, tests, types, and contracts—as well as formal methods like Lean. Rather than replacing natural-language specifications with mechanical checks, ISE combines both so they reinforce each other.
+Intent and rationale that cannot be recovered from an artifact but are needed for future decisions must be retained in an accessible, maintainable form. Natural language is one useful means, alongside diagrams and structured records. Tests, types, contracts, and formal methods can check defined properties. Document Engineering addresses what to retain, where to retain it, and how to maintain its relationship with implementation.
 
 The sections below explain how records of intent and machine-verifiable representations work together; [ISE Document Engineering: Problem Statement](../../document_engineering/02_ise_problem_statement.md) connects these premises to document structure.
 
