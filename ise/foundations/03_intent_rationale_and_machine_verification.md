@@ -2,39 +2,24 @@
 
 ## Engineering activity and ISE's premises
 
-In the engineering activity of designing and building artifacts or systems that realize human intent, ISE focuses on making indeterminate, incomplete and evolving intent concrete through judgment, and on realizing and evaluating the resulting artifacts. This does not reject the familiar account of engineering as drawing on mathematics and natural science. Science, mathematics, experience, and experimentation support concretization and evaluation as appropriate to the situation.
+ISE focuses on how engineering turns human intent into artifacts and systems: developing an understanding of intent and context, making decisions, and progressively shaping an artifact. Investigation and dialogue form problems and constraints; design choices lead to artifacts; evaluation in use informs revisions to intent and design. Science, mathematics, experience, and experimentation support these activities as appropriate.
 
-A related account appears in Martin Dzbor’s [Knowledge-intensive design support](https://kmi.open.ac.uk/publications/pdf/kmi-99-10.pdf) (1999, Section 2.1), which describes problem formalization as transforming an initially uncertain situation into formally soluble problems. Building on this idea, ISE considers the formation of problems, the realization of artifacts, and their evaluation in use.
+ISE distinguishes four activities, which interact throughout this process:
 
-Intent and understanding need not be complete at the outset. Investigation and dialogue help form problems and constraints; design choices lead to artifacts; evaluation in their environment can prompt revision of both intent and design. These activities are not necessarily a one-way sequence.
+- **Transformation**: Converting defined information into another representation using rules or tools.
+- **Refinement**: Narrowing permissible designs and behaviors within defined constraints.
+- **Decision**: Resolving open questions through dialogue, prototypes, and trade-offs.
+- **Verification and validation**: Checking that an artifact satisfies defined conditions and assessing whether those conditions and the artifact fit their purpose in use.
 
-ISE reframes this process more abstractly as conditional transformation between nondeterminism and determinism in a broad sense. This is an ISE perspective for understanding engineering activity, not a general definition of engineering or a claim made by the report itself. Conditions and evaluation criteria are formed, formalization and verification are applied within defined bounds, and results inform reconsideration of intent and conditions. This is not the same as the precise conversion between nondeterminism and determinism in computation. Indeterminacy, incomplete knowledge, and uncertainty about the future are distinct; a concrete specification or artifact can itself permit nondeterministic behavior.
+Recording rationale makes it available for later decisions, while tests and formal methods can check defined conditions. For example, the same registration restriction might arise from a law or a company policy; behavior alone cannot uniquely identify the reason adopted. Recording it helps people reassess the decision when circumstances change.
 
-### What mathematics actually provides
+### Connections to engineering knowledge
 
-Mathematical transformations and proofs apply to formally defined problems, but for the entire process starting with unformed intent, the inputs and the meaning of correctness must themselves be established. Each guarantee has conditions of application.
-
-- **Within formal models**: The subset construction converts a nondeterministic finite automaton to an equivalent deterministic one. Formal refinement can establish properties of implementations under specified assumptions. These techniques rely on defined models and criteria.
-- **General assurance from unformed intent**: No general guaranteed transformation has been established for the entire process from unformed intent to an artifact fit for its purpose. Defining inputs and fitness is itself a challenge; this is not a proof that such a method is impossible. If different intents yield the same request but require incompatible outcomes, the request alone cannot identify an outcome suitable for both; additional information or judgment is needed.
-- **Limits on recovery**: In a model where different intents map to the same artifact, no inverse function uniquely recovers the original intent from that artifact alone. Other records or stakeholder knowledge may provide evidence that the artifact itself does not contain.
-- **Limits of mechanical checking**: The halting problem and Rice’s theorem establish limits on particular classes of computation and semantic properties. They do not prove that every possible method of handling unformed intent is impossible.
-
-Formal guarantees are powerful within their defined scope, but do not by themselves guarantee the formation of intent or fitness in the real world.
-
-### How engineering—and ISE—responds
-
-For problems related to these limits on transformation and assurance, foundational engineering research and standards have developed approaches combining discovery, judgment, and bounded assurance:
+Research and standards in engineering also describe problem formation, judgment, and evaluation. Martin Dzbor's [Knowledge-intensive design support](https://kmi.open.ac.uk/publications/pdf/kmi-99-10.pdf) (1999, Section 2.1) describes forming formally soluble problems from an initially uncertain situation. ISE considers the process from problem formation through realization and evaluation in use.
 
 - **Design science and problem formation**: Michael Polanyi's concept of *tacit knowledge* highlights that people know more than they can explicitly articulate. Herbert A. Simon (*The Sciences of the Artificial*) argued that under bounded rationality, designers seek *satisficing* rather than optimal solutions. Rittel and Webber (1973) characterized *wicked problems* as problems whose formulation evolves through solving them, and Dorst and Cross (2001) empirically showed that creative design proceeds through the *co-evolution of problem and solution spaces*.
 - **Systems engineering**: The [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) (Chapter 4, System Design Processes) explicitly warns against relying solely on initial requirements; it defines system design as an iterative, recursive process incorporating stakeholder feedback loops and recording design rationale for future evaluation.
 - **Reliability and safety engineering**: Engineering distinguishes between *aleatory uncertainty* (inherent variability) and *epistemic uncertainty* (incomplete knowledge), as well as between *verification* (meeting defined specifications) and *validation* (fitness for purpose in the real world). Assurance cases (see Section 3.2) structure claims, arguments, evidence, and assumptions within an explicit scope.
-
-Building on these foundations, ISE separates four distinct activities:
-
-- **Transformation**: Converting already-defined information into another representation using established rules or tools.
-- **Refinement**: Narrowing down permissible designs and behaviors within defined constraints.
-- **Decision**: Resolving what existing information leaves open—through dialogue, prototypes, trade-offs, and co-evolution of problem and solution.
-- **Verification and validation**: Verifying that an artifact satisfies defined conditions, using mechanical checks where feasible, and continually assessing whether those conditions and the artifact are fit for purpose in their real environment, using assumptions, evidence, assurance cases, and other means.
 
 Engineering establishes assurance locally by defining a subject, properties, assumptions, and evaluation methods so that what has and has not been checked is clear. Even when individual parts pass verification, combining them can still fail if their assumptions or interactions conflict.
 
@@ -74,16 +59,16 @@ Tests and types help check mechanically whether an implementation satisfies expr
 
 ## 3. Refinement and validation in other disciplines
 
-Turning information about purposes and situations into rules or designs that can be applied and checked involves selecting assumptions and making judgments. The issue here includes ambiguity, incomplete information, and uncertainty about the future; it is broader than computational nondeterminism. A formal model can itself represent nondeterminism or uncertainty.
+Turning information about purposes and situations into rules or designs that can be applied and checked involves selecting assumptions and making judgments. The issues considered here include ambiguity, incomplete information, and uncertainty about the future.
 
-These examples do not prove that the problems are identical. They illustrate how different fields connect refinement, verification, and judgment.
+The examples below illustrate how different fields connect refinement, verification, and judgment.
 
 ### 3.1 Difficulties beyond software engineering
 
 - **Legal interpretation**: Statutes articulate standards for decisions, but applying them requires interpretation. Theories differ in the weight they give to text, legislative intention, and statutory purpose. Referring to purpose and context is one approach, not the sole answer in every legal system or case. See [Stanford Encyclopedia of Philosophy, Legal Interpretation](https://plato.stanford.edu/entries/legal-interpretation/).
 - **Incomplete contracts**: Contracts turn agreements into concrete rights and obligations, but cannot necessarily specify every future contingency in advance. Research on incomplete contracts also considers who has the right to decide when an omitted situation arises. See [Oliver Hart, Incomplete Contracts and Control](https://www.nobelprize.org/uploads/2018/06/hart-lecture.pdf).
 
-These institutions are not the same as software specifications. Their connection to ISE is that, alongside establishing rules, they must address interpretation and decisions about circumstances not specified in advance.
+Their connection to ISE lies in addressing interpretation and decisions about circumstances not specified in advance.
 
 ### 3.2 Assumptions, evidence, and argument in engineering
 
@@ -93,7 +78,7 @@ For example, a **safety case** presents a claim of safety for a particular appli
 
 ### 3.3 Connection to ISE
 
-ISE likewise connects assumptions, choices, and evidence when refining intent into implementation. A passing test and the adequacy of that test and its assumptions for the current purpose are separate matters for assessment. Practices in other fields inform this approach, but do not by themselves prove ISE's methods or the necessity of natural-language documentation.
+ISE likewise connects assumptions, choices, and evidence when refining intent into implementation. A passing test and the adequacy of that test and its assumptions for the current purpose are separate matters for assessment. Practices in other fields inform how such decisions and their rationale can be handled.
 
 ## 4. Retaining and maintaining documentation
 
