@@ -10,7 +10,7 @@ Earlier explanations occasionally referred to these properties as "nondeterminis
 
 ISE characterizes how firmly the meaning and behavior of information or specifications are settled using two concepts:
 
-- **Determinacy**: The property that the meaning or behavior prescribed by information is uniquely determined within a defined scope and observation level (equivalence relation), independent of who interprets it or when it is interpreted.
+- **Determinacy**: The property that the meaning or behavior prescribed by information is uniquely determined within a defined scope and abstraction level, independent of who interprets it or when it is interpreted.
 - **Indeterminacy**: The property that the meaning or behavior prescribed by information is not uniquely determined. This includes not only states where multiple interpretations or realizations are permissible, but also states where the permissible range or criteria for judgment have not yet been formed.
 
 > Note: The terms "Determinacy" and "Indeterminacy" defined here are specific to ISE's conceptual framework. Because other fields—such as computability theory, quantum mechanics, economics, and design theory—use the same words with different meanings, they should not be conflated with or applied directly as general technical terms outside ISE.
@@ -47,7 +47,7 @@ A specification can be completely determinate yet infeasible, or unambiguous in 
 
 If we conceptually denote the set of behaviors permitted by a piece of information $I$ as $B(I)$, then within a defined scope and observation level, $|B(I)| = 1$ means the behavior is uniquely determined (Determinate), whereas $|B(I)| > 1$ means the information alone cannot uniquely determine the behavior (Indeterminate). When intent is still unformed, the boundary of $B(I)$ itself may not yet be definable.
 
-In addition, if constraints within a specification contradict one another, $B(I) = \emptyset$ (no behavior is permissible). Furthermore, if $F(E_t)$ denotes the set of behaviors feasible under the environment at time $t$, environmental change can result in $B(I) \cap F(E_t) = \emptyset$ even when the specification itself has not changed.
+In addition, conflicting constraints within a specification can leave no permissible behavior at all, and environmental changes can render a specification unrealizable even when the specification itself has not changed.
 
 Engineering activity narrows the range of permissible behaviors stepwise through decisions and additional information:
 
@@ -77,7 +77,7 @@ To break down the work of increasing determinacy from indeterminate information 
 - **Decision**: Resolving open matters that existing information leaves undecided—through dialogue, prototypes, trade-offs, and co-evolution of problem and solution—to establish conditions.
 - **Verification and validation**: Verifying that an artifact satisfies defined conditions, using mechanical checks where feasible, and continually assessing whether those conditions and the artifact are fit for purpose in their real environment, using assumptions, evidence, assurance cases, and other means.
 
-Importantly, **increasing determinacy is different from increasing determinacy in the right direction**. Even if a team refines information through mistaken decisions, it can still produce an artifact whose behavior is completely determinate. Each stage must continually assess whether the scope of work is appropriate, whether added decisions are valid for the original intent, and whether the freedom left to downstream stages is appropriate.
+Importantly, **increasing determinacy is different from increasing determinacy in the right direction**. Even if a team refines information through mistaken decisions, it can still produce an artifact whose behavior is completely determinate. Each stage must continually assess whether the scope of work is appropriate, whether added decisions are valid for the original intent, and whether the freedom left to downstream stages is appropriate. Moreover, whether an activity requires recording rationale and explicit evaluation depends not on whether a human or an AI performs it, but on whether it involves **decisions that narrow options and degrees of freedom**.
 
 In particular, engineering activity requires distinguishing three distinct problems:
 
@@ -97,7 +97,7 @@ ISE assumes that Environment, Intent, and Reality interact and change over time 
 Environment ⇄ Intent ⇄ Reality
 ```
 
-Even if a specification or design is determinate and valid when created, its assumptions and scope can shift over time. For instance, a server specification naming a specific cloud instance type might remain unambiguous ten years later (its semantic determinacy holds), yet if that instance type has been retired, the same artifact can no longer be built ($B(I) \cap F(E_t) = \emptyset$).
+Even if a specification or design is determinate and valid when created, its assumptions and scope can shift over time. For instance, a server specification naming a specific cloud instance type might remain unambiguous ten years later (its semantic determinacy holds), yet if that instance type has been retired, the same artifact can no longer be built.
 
 In such situations, at least the following distinct issues must be separated:
 
@@ -116,7 +116,7 @@ Engineering activity therefore faces at least two fundamental difficulties:
 - **Difficulty of transformation**: Refining indeterminate and incomplete information while scoping work and evaluating validity.
 - **Difficulty of synchronization**: Maintaining valid relationships among Environment, Intent, and Reality as they change over time.
 
-Furthermore, because different intents can correspond to the same request or the same artifact, no **inverse function** uniquely recovers the original intent or rationale from artifacts and behavior alone. Across all engineering disciplines, no general guaranteed method exists for deriving fit-for-purpose artifacts from unformed intent. This is precisely why intent and decision rationale must be recorded during transformation and continuously synchronized (see [Recording Intent and Using Machine-Verifiable Representations](04_intent_rationale_and_machine_verification.md)).
+Furthermore, because different intents can correspond to the same request or the same artifact, no **inverse function** uniquely recovers the original intent or rationale from artifacts and behavior alone. Inferring intent backward from artifacts risks introducing plausible-sounding but ungrounded assumptions (what [Information Boundary and Adoption Gates](../../document_engineering/04_information_boundary_and_gates.md) classifies as "pseudo-reversibility"). Across all engineering disciplines, no general guaranteed method exists for deriving fit-for-purpose artifacts from unformed intent. This is precisely why intent and decision rationale must be recorded during transformation and continuously synchronized (see [Recording Intent and Using Machine-Verifiable Representations](04_intent_rationale_and_machine_verification.md)).
 
 ## 4. Limits of Formal Guarantees and Connection to the Lane Model
 
