@@ -15,7 +15,8 @@ ISEの背景と提唱の流れは、[思想と背景のREADME](../philosophies/R
 ISE固有の文書として、以下を用意しています。
 
 - [ドキュメント・ドリフトと意図の劣化：なぜ意図は同期されなければならないのか](foundations/01_document_drift_and_intent_decay.ja.md)（`philosophies/04` の補論）
-- [意図の記録と機械検証可能な表現の役割](foundations/03_intent_rationale_and_machine_verification.ja.md)（意図と根拠の保持、ドキュメントの維持、機械検証の位置づけ）
+- [確定性・不定性と変換・同期の困難さ](foundations/03_determinacy_indeterminacy_and_synchronization.ja.md)（確定性・不定性の定義、段階的限定、時間・環境変化に伴う変換と同期の困難さ）
+- [意図の記録と機械検証可能な表現の役割](foundations/04_intent_rationale_and_machine_verification.ja.md)（意図と根拠の保持、ドキュメントの維持、機械検証の位置づけ）
 - [用語集](glossary.ja.md)
 - [ISEにおけるReverse](reverse/README.ja.md)（初期草案）
 
